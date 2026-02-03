@@ -3,6 +3,27 @@ document.addEventListener("DOMContentLoaded", function () {
   const navbar = document.querySelector(".navbar");
   const navLinks = document.querySelectorAll('a[href^="#"]');
 
+  // Fade-in animation on scroll using Intersection Observer
+  const fadeInSections = document.querySelectorAll(".fade-in-section");
+  
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: "0px 0px -50px 0px"
+  };
+
+  const fadeInObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        fadeInObserver.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  fadeInSections.forEach(section => {
+    fadeInObserver.observe(section);
+  });
+
   // Navbar background change on scroll
   function handleNavbarScroll() {
     if (window.scrollY > 40) {
